@@ -18,6 +18,10 @@ class SleepTraining(unittest.TestCase):
             features, labels = load_data(path)
             self.assertEqual(labels.tolist(), ["None"])
             self.assertEqual(features["Systolic_BP"].iloc[0], 120)
+            pd.DataFrame([{**row, "Blood Pressure": "120/80", "Sleep Disorder": target} for target in ("None", "")]).to_csv(path, index=False)
+            features, labels = load_data(path)
+            self.assertEqual(labels.tolist(), ["None"])
+            self.assertEqual(features.attrs["excluded_unlabeled_rows"], 1)
             for target in ("", "unknown"):
                 pd.DataFrame([{**row, "Blood Pressure": "120/80", "Sleep Disorder": target}]).to_csv(path, index=False)
                 with self.assertRaises(ValueError):

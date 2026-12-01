@@ -19,14 +19,21 @@ def load_data(path):
     if "Sleep Disorder" not in frame or "Blood Pressure" not in frame:
         raise ValueError("Expected Sleep Disorder and Blood Pressure columns")
     labels = frame["Sleep Disorder"].astype(str).str.strip()
-    if not labels.isin(["None", "Insomnia", "Sleep Apnea"]).all():
-        raise ValueError("Unknown or empty sleep target label")
+    if not labels.isin(["None", "Insomnia", "Sleep Apnea", ""]).all():
+        raise ValueError("Unknown sleep target label")
+    excluded = int(labels.eq("").sum())
+    source_rows = len(frame)
+    frame, labels = frame.loc[labels.ne("")].copy(), labels.loc[labels.ne("")]
+    if frame.empty:
+        raise ValueError("No labeled sleep rows remain")
     bp = frame["Blood Pressure"].str.extract(r"^(\d+)/(\d+)$")
     frame["Systolic_BP"], frame["Diastolic_BP"] = bp[0], bp[1]
     features = training_features(frame).apply(pd.to_numeric, errors="raise")
     values = features.to_numpy(dtype=float)
     if not np.isfinite(values).all() or (values < 0).any():
         raise ValueError("Features must be finite nonnegative numbers")
+    features.attrs["source_rows"] = source_rows
+    features.attrs["excluded_unlabeled_rows"] = excluded
     return features, labels
 
 
@@ -40,6 +47,9 @@ def split_and_scale(features, labels):
 
 
 def train(csv_path, output):
+    output = Path(output)
+    if output.exists():
+        raise FileExistsError("Choose a new output directory; existing bundles are never overwritten")
     import joblib
     import tensorflow as tf
 
@@ -62,6 +72,8 @@ def train(csv_path, output):
     majority = y_train.mode().iloc[0]
     report = {
         "seed": 42, "epochs": 60, "rows": len(features), "train_rows": len(y_train),
+        "source_rows": features.attrs["source_rows"],
+        "excluded_unlabeled_rows": features.attrs["excluded_unlabeled_rows"],
         "test_rows": len(y_test), "labels": encoder.classes_.tolist(),
         "class_counts": labels.value_counts().to_dict(),
         "accuracy": accuracy_score(actual, predicted),
