@@ -1,0 +1,74 @@
+{
+  "seed": 42,
+  "epochs": 60,
+  "rows": 384,
+  "train_rows": 307,
+  "source_rows": 404,
+  "excluded_unlabeled_rows": 20,
+  "test_rows": 77,
+  "labels": [
+    "Insomnia",
+    "None",
+    "Sleep Apnea"
+  ],
+  "class_counts": {
+    "None": 223,
+    "Insomnia": 81,
+    "Sleep Apnea": 80
+  },
+  "accuracy": 0.935064935064935,
+  "majority_accuracy": 0.5844155844155844,
+  "confusion_matrix": [
+    [
+      14,
+      0,
+      2
+    ],
+    [
+      1,
+      44,
+      0
+    ],
+    [
+      1,
+      1,
+      14
+    ]
+  ],
+  "classification_report": {
+    "Insomnia": {
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1-score": 0.875,
+      "support": 16.0
+    },
+    "None": {
+      "precision": 0.9777777777777777,
+      "recall": 0.9777777777777777,
+      "f1-score": 0.9777777777777777,
+      "support": 45.0
+    },
+    "Sleep Apnea": {
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1-score": 0.875,
+      "support": 16.0
+    },
+    "accuracy": 0.935064935064935,
+    "macro avg": {
+      "precision": 0.9092592592592593,
+      "recall": 0.9092592592592593,
+      "f1-score": 0.9092592592592593,
+      "support": 77.0
+    },
+    "weighted avg": {
+      "precision": 0.935064935064935,
+      "recall": 0.935064935064935,
+      "f1-score": 0.935064935064935,
+      "support": 77.0
+    }
+  },
+  "source_sha256": "8a8f68ead5b1508f7061266e079991a2881ed4a1e379fb9fb993e587f044f42c",
+  "tensorflow_version": "2.20.0",
+  "scope": "Academic random-row split; not clinical validation or a future-patient test."
+}

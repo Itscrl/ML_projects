@@ -87,4 +87,4 @@ This repository is an academic learning collection. Additional assignments will 
 
 ## Sleep classifier contract
 
-See [the nine-feature training/inference contract](sleep_classifier/README.md). Its regression tests reject the original app's feature mismatch and inconsistent class counts. Legacy TensorFlow artifacts and the Flask interface have not yet been migrated or runtime-validated.
+See [the curated sleep classifier](sleep_classifier/README.md) for train-only preprocessing, preserved `None` labels, three-class evaluation and a JSON API using one verified nine-feature artifact bundle. A fresh TensorFlow CPU training run and real bundle inference were checked on 1 December 2026. The archived application and metrics are documented separately from these results.
